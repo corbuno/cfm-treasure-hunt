@@ -43,26 +43,26 @@ Each treasure earns points based on:
 - AWS CLI configured
 - AWS CDK CLI (`npm install -g aws-cdk`)
 
+### Install
+
+```bash
+npm install --prefix frontend
+npm install --prefix backend
+```
+
 ### Local Development (Frontend)
 
 ```bash
-cd frontend
-cp .env.example .env   # Set your API URL
-npm install
-npm run dev
+cp frontend/.env.example frontend/.env   # Set your API URL
+npm run frontend:dev
 ```
 
 ### Deploy
 
 ```bash
-# Build frontend
-cd frontend && npm run build && cd ..
-
-# Deploy infrastructure + frontend
-cd backend
-npm install
-npx cdk bootstrap   # First time only
-npx cdk deploy
+npx cdk bootstrap --prefix backend   # First time only
+npm run frontend:build
+ADMIN_PASSWORD=yourpassword npm run backend:deploy
 ```
 
 After deployment, CDK outputs the API URL and CloudFront distribution URL.

@@ -7,7 +7,8 @@
     "frontend:dev": "npm run dev --prefix frontend",
     "frontend:build": "npm run build --prefix frontend",
     "backend:build": "npm run build --prefix backend",
-    "backend:deploy": "npm run deploy --prefix backend"
+    "backend:deploy": "npm run deploy --prefix backend",
+    "deploy": "npm run frontend:build && npm run backend:deploy"
   },
   "keywords": ["finops", "cfm", "treasure-hunt"],
   "author": "",

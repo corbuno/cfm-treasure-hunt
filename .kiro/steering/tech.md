@@ -35,20 +35,27 @@ Fully serverless on AWS. Monorepo with separate `frontend/` and `backend/` direc
 
 ## Common Commands
 
-### Frontend
+### From project root
 
 ```bash
-cd frontend
+npm run frontend:dev       # Local dev server
+npm run frontend:build     # Production build
+npm run backend:deploy     # CDK deploy
+npm run deploy             # Build frontend + deploy all
+```
+
+### Frontend (from frontend/)
+
+```bash
 npm install
 npm run dev        # Local dev server
 npm run build      # Production build (tsc + vite build)
 npm run lint       # ESLint
 ```
 
-### Backend
+### Backend (from backend/)
 
 ```bash
-cd backend
 npm install
 npm run build      # TypeScript compile
 npx cdk synth      # Synthesize CloudFormation template
@@ -59,8 +66,7 @@ npx cdk diff       # Preview changes
 ### Full Deploy
 
 ```bash
-cd frontend && npm run build && cd ..
-cd backend && npx cdk deploy
+ADMIN_PASSWORD=yourpassword npm run deploy
 ```
 
 ## Environment Variables
