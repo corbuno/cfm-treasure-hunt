@@ -1,0 +1,2058 @@
+{
+  "/CfmTreasureHuntStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::S3AutoDeleteObjectsCustomResourceProvider": [
+    {
+      "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+      "data": true
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C": [
+    {
+      "type": "aws:cdk:is-custom-resource-handler-singleton",
+      "data": true
+    },
+    {
+      "type": "aws:cdk:is-custom-resource-handler-runtime-family",
+      "data": 2
+    }
+  ],
+  "/CfmTreasureHuntStack/ApiUrl": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiUrl"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:207:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/DistributionUrl": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DistributionUrl"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:208:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals, @cspotcode/source-map-support...",
+        "(no user code in 9007199254740991 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals, @cspotcode/source-map-support...",
+        "(no user code in 9007199254740991 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/EventsTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EventsTableD24865E5"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:18:25)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TeamsTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TeamsTableE80F987E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:24:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasuresTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasuresTable66FF7A68"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:30:28)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/EventsFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EventsFunctionDE45FBEF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:66:26)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TeamsFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TeamsFunction544E29C3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:72:25)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasuresFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasuresFunctionD77AD155"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:78:29)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/LeaderboardFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LeaderboardFunctionBB24928E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:84:31)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/AdminTeamsFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AdminTeamsFunction29A5AE33"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:90:30)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApi08B4765F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Account": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiAccount72296766"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Endpoint": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiEndpoint0DC33CF4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/WebsiteBucket/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebsiteBucket75C24D94"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Bucket2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:173:27)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    },
+    {
+      "type": "aws:cdk:analytics:mixin",
+      "data": {
+        "mixin": "aws-cdk-lib.aws_s3.mixins.BucketAutoDeleteObjects"
+      }
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Bucket2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:173:27)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Bucket2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:173:27)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Distribution/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "Distribution830FAC52"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Distribution2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:179:26)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new BucketDeployment2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:199:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals, @cspotcode/source-map-support...",
+        "(no user code in 9007199254740991 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/EventsFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EventsFunctionServiceRoleA2B2872B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:66:26)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TeamsFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TeamsFunctionServiceRoleBFAF79EF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:72:25)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasuresFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasuresFunctionServiceRole6A428534"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:78:29)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/LeaderboardFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LeaderboardFunctionServiceRoleF6FB4E9A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:84:31)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/AdminTeamsFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AdminTeamsFunctionServiceRole87634445"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new NodejsFunction in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:90:30)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/CloudWatchRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiCloudWatchRoleC728B187"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Deployment/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiDeployment02451555ebbba76297826fb3bc4d0a04e1c0261c"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/DeploymentStage.prod/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/WebsiteBucket/Policy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebsiteBucketPolicyE10E3262"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Bucket2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:173:27)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    },
+    {
+      "type": "aws:cdk:analytics:mixin",
+      "data": {
+        "mixin": "aws-cdk-lib.aws_s3.mixins.BucketPolicyStatements"
+      }
+    }
+  ],
+  "/CfmTreasureHuntStack/WebsiteBucket/AutoDeleteObjectsCustomResource/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebsiteBucketAutoDeleteObjectsCustomResource8750E461"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Bucket2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:173:27)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/DeployWebsite/AwsCliLayer/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DeployWebsiteAwsCliLayer17DBC421"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new BucketDeployment2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:199:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/DeployWebsite/CustomResource/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DeployWebsiteCustomResourceD116527B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new BucketDeployment2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:199:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new BucketDeployment2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:199:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/EventsFunction/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EventsFunctionServiceRoleDefaultPolicyE7F1385A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grantReadWriteData in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:97:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TeamsFunction/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TeamsFunctionServiceRoleDefaultPolicyE3311A87"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grantReadWriteData in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:98:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasuresFunction/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasuresFunctionServiceRoleDefaultPolicyF51D808D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grantReadWriteData in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:100:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/LeaderboardFunction/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LeaderboardFunctionServiceRoleDefaultPolicyE33F7E43"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grantReadData in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:101:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/AdminTeamsFunction/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AdminTeamsFunctionServiceRoleDefaultPolicy0C510FD0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grantReadWriteData in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:106:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiOPTIONS7286BCF4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:110:17)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApievents895AE86B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:120:37)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteams71D4C641"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:130:36)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasures0CB0CF9E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:148:40)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboard6E55AE27"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:158:42)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadmin38D6A676"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:163:36)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Distribution/Origin1/S3OriginAccessControl/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "DistributionOrigin1S3OriginAccessControlEB606076"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Distribution2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:179:26)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/node_modules/aws-cdk-lib/aws-s3-deployment/lib/bucket-deployment.js:1:71 in aws-cdk-lib...",
+        "Array.map (:)",
+        "...new BucketDeployment2 in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:199:5)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsOPTIONS6FBC3209"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:120:37)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETevents8BEF7D92"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:121:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETevents5C7DB7AC"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:121:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsGET7F44172A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:121:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..events": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTevents8C90F6E3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:122:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..events": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTevents5356B13C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:122:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventsPOSTB6B1B10B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:122:20)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventId589BC129"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:124:42)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsOPTIONS3D48B529"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:130:36)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsregister8ED2AF21"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:131:44)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamslogin8D56C074"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:134:41)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsadminloginDAEEFA5A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:137:46)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsjoineventA1061FCE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:140:45)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsme7367F5C1"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:143:38)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresOPTIONS21D174B6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:148:40)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasuresB8B20BF8"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:149:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasures9CB2B2BD"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:149:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresGET2A802D2A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:149:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..treasures": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTtreasures59B19CE0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:150:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..treasures": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTtreasures98D7855E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:150:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasuresPOST572FCAFF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:150:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureId5FC46643"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:152:48)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardOPTIONS27AD5C1D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:158:42)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardeventId34078E14"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:159:58)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminOPTIONS8ED6C70E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:163:36)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteams9521229F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:164:46)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdOPTIONSE33B0ECE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:124:42)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETeventseventId7D30095C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:125:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETeventseventId9943F299"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:125:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdGET5BF72699"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:125:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTeventseventId8079233A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:126:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTeventseventIdEE0D6D4C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:126:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdPUTAD90F18A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:126:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEeventseventId141DF0D0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:127:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..events.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEeventseventId76E44D74"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:127:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApieventseventIdDELETE007E1809"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:127:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsregisterOPTIONS540975BD"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:131:44)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.register": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsregisterPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsregister168BD650"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:132:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.register": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsregisterPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsregisterD952C23B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:132:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsregisterPOSTF5E5C28C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:132:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsloginOPTIONS4F7F30E4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:134:41)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.login": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsloginPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamslogin928126C5"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:135:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.login": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsloginPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamslogin23D05C47"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:135:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsloginPOSTF9E2BC2A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:135:19)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsadminloginOPTIONSE8B9673F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:137:46)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.admin-login": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsadminloginPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsadminlogin47E33BF6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:138:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.admin-login": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsadminloginPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsadminloginBDEE4100"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:138:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsadminloginPOST80655B2B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:138:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsjoineventOPTIONS503E98B2"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:140:45)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.join-event": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsjoineventPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsjoineventD98CBB09"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:141:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.join-event": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsjoineventPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsjoineventC73B7E2E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:141:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsjoineventPOST8A7C12B0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:141:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmeOPTIONS2AAFFB56"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:143:38)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..teams.me": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmeGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETteamsme26BDE48D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:144:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..teams.me": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmeGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETteamsmeA2BEEA4A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:144:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmeGET4D815A35"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:144:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..teams.me": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmePUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTteamsmeD9788685"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:145:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..teams.me": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmePUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTteamsmeE4A31971"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:145:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiteamsmePUT197E90B6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:145:16)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdOPTIONSE7B8AAFC"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:152:48)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasurestreasureId04F8C409"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:153:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasurestreasureIdB468D363"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:153:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdGETFAE9373F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:153:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTtreasurestreasureIdB97BA458"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:154:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTtreasurestreasureId9F6287AF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:154:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdPUT2F57FD1B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:154:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEtreasurestreasureId7915BEF5"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:155:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..treasures.{treasureId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEtreasurestreasureId2753CB42"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:155:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApitreasurestreasureIdDELETE14BA040A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:155:22)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardeventIdOPTIONSA555A89C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:159:58)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..leaderboard.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardeventIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETleaderboardeventIdB20AE0E4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:160:30)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..leaderboard.{eventId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardeventIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETleaderboardeventId384706B4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:160:30)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApileaderboardeventIdGET1715D670"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:160:30)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsOPTIONS47D53A5A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:164:46)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteams2AA86067"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:165:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteams67971DFE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:165:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsGETB8091ACA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:165:24)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamId8354C314"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:167:50)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdOPTIONS1236695B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:167:50)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteamsteamIdD34C425D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:168:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteamsteamId2029AF7A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:168:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdGETA96E22A4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:168:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTadminteamsteamId9D4F935D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:169:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTadminteamsteamIdDF3BAFE3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:169:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdPUTDA9AF763"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:169:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEadminteamsteamId61976F9B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:170:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..admin.teams.{teamId}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEadminteamsteamId7FBCA362"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:170:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ],
+  "/CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TreasureHuntApiadminteamsteamIdDELETE905EFD8B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new CfmTreasureHuntStack (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/stack.ts:170:23)",
+        "<anonymous> (/Users/corbuno/dev/cfm/cfm-treasure-hunt/backend/src/cdk-app.ts:5:1)",
+        "...node internals, ts-node, ts-node, ts-node..."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4925 @@
+{
+ "Resources": {
+  "EventsTableD24865E5": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "eventId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "eventId",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/EventsTable/Resource"
+   }
+  },
+  "TeamsTableE80F987E": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "teamId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "teamId",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TeamsTable/Resource"
+   }
+  },
+  "TreasuresTable66FF7A68": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "treasureId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "teamId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "eventId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "teamId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "teamId",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     },
+     {
+      "IndexName": "eventId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "eventId",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "treasureId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "teamId",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasuresTable/Resource"
+   }
+  },
+  "EventsFunctionServiceRoleA2B2872B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/EventsFunction/ServiceRole/Resource"
+   }
+  },
+  "EventsFunctionServiceRoleDefaultPolicyE7F1385A": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "EventsFunctionServiceRoleDefaultPolicyE7F1385A",
+    "Roles": [
+     {
+      "Ref": "EventsFunctionServiceRoleA2B2872B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/EventsFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "EventsFunctionDE45FBEF": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "a11e20f90cf686326ce87cb43edd9857cc0d72a0dd96073fa3eda18bcf663af0.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "EVENTS_TABLE": {
+       "Ref": "EventsTableD24865E5"
+      },
+      "TEAMS_TABLE": {
+       "Ref": "TeamsTableE80F987E"
+      },
+      "TREASURES_TABLE": {
+       "Ref": "TreasuresTable66FF7A68"
+      },
+      "ADMIN_PASSWORD": "cfm123"
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "EventsFunctionServiceRoleA2B2872B",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "EventsFunctionServiceRoleDefaultPolicyE7F1385A",
+    "EventsFunctionServiceRoleA2B2872B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/EventsFunction/Resource",
+    "aws:asset:path": "asset.a11e20f90cf686326ce87cb43edd9857cc0d72a0dd96073fa3eda18bcf663af0",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TeamsFunctionServiceRoleBFAF79EF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TeamsFunction/ServiceRole/Resource"
+   }
+  },
+  "TeamsFunctionServiceRoleDefaultPolicyE3311A87": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "TeamsFunctionServiceRoleDefaultPolicyE3311A87",
+    "Roles": [
+     {
+      "Ref": "TeamsFunctionServiceRoleBFAF79EF"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TeamsFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "TeamsFunction544E29C3": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "b8e1f65ae5b1ea72b671da3e1a43d6fa54c780557389a3180d64b97aabcdc8c2.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "EVENTS_TABLE": {
+       "Ref": "EventsTableD24865E5"
+      },
+      "TEAMS_TABLE": {
+       "Ref": "TeamsTableE80F987E"
+      },
+      "TREASURES_TABLE": {
+       "Ref": "TreasuresTable66FF7A68"
+      },
+      "ADMIN_PASSWORD": "cfm123"
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "TeamsFunctionServiceRoleBFAF79EF",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "TeamsFunctionServiceRoleDefaultPolicyE3311A87",
+    "TeamsFunctionServiceRoleBFAF79EF"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TeamsFunction/Resource",
+    "aws:asset:path": "asset.b8e1f65ae5b1ea72b671da3e1a43d6fa54c780557389a3180d64b97aabcdc8c2",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TreasuresFunctionServiceRole6A428534": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasuresFunction/ServiceRole/Resource"
+   }
+  },
+  "TreasuresFunctionServiceRoleDefaultPolicyF51D808D": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "TreasuresFunctionServiceRoleDefaultPolicyF51D808D",
+    "Roles": [
+     {
+      "Ref": "TreasuresFunctionServiceRole6A428534"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasuresFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "TreasuresFunctionD77AD155": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "4af6b52e2eed6acb2b003addd064a1a49f08819cab66b80bec8a6ac3858f63a4.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "EVENTS_TABLE": {
+       "Ref": "EventsTableD24865E5"
+      },
+      "TEAMS_TABLE": {
+       "Ref": "TeamsTableE80F987E"
+      },
+      "TREASURES_TABLE": {
+       "Ref": "TreasuresTable66FF7A68"
+      },
+      "ADMIN_PASSWORD": "cfm123"
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionServiceRole6A428534",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "TreasuresFunctionServiceRoleDefaultPolicyF51D808D",
+    "TreasuresFunctionServiceRole6A428534"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasuresFunction/Resource",
+    "aws:asset:path": "asset.4af6b52e2eed6acb2b003addd064a1a49f08819cab66b80bec8a6ac3858f63a4",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "LeaderboardFunctionServiceRoleF6FB4E9A": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/LeaderboardFunction/ServiceRole/Resource"
+   }
+  },
+  "LeaderboardFunctionServiceRoleDefaultPolicyE33F7E43": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "EventsTableD24865E5",
+          "Arn"
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LeaderboardFunctionServiceRoleDefaultPolicyE33F7E43",
+    "Roles": [
+     {
+      "Ref": "LeaderboardFunctionServiceRoleF6FB4E9A"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/LeaderboardFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LeaderboardFunctionBB24928E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "9c4dbe1bcdc55afb1ac449d3cd3646b81353c1228bea2895637ae9f55837c1c0.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "EVENTS_TABLE": {
+       "Ref": "EventsTableD24865E5"
+      },
+      "TEAMS_TABLE": {
+       "Ref": "TeamsTableE80F987E"
+      },
+      "TREASURES_TABLE": {
+       "Ref": "TreasuresTable66FF7A68"
+      },
+      "ADMIN_PASSWORD": "cfm123"
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "LeaderboardFunctionServiceRoleF6FB4E9A",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "LeaderboardFunctionServiceRoleDefaultPolicyE33F7E43",
+    "LeaderboardFunctionServiceRoleF6FB4E9A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/LeaderboardFunction/Resource",
+    "aws:asset:path": "asset.9c4dbe1bcdc55afb1ac449d3cd3646b81353c1228bea2895637ae9f55837c1c0",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "AdminTeamsFunctionServiceRole87634445": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/AdminTeamsFunction/ServiceRole/Resource"
+   }
+  },
+  "AdminTeamsFunctionServiceRoleDefaultPolicy0C510FD0": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TeamsTableE80F987E",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TreasuresTable66FF7A68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TreasuresTable66FF7A68",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AdminTeamsFunctionServiceRoleDefaultPolicy0C510FD0",
+    "Roles": [
+     {
+      "Ref": "AdminTeamsFunctionServiceRole87634445"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/AdminTeamsFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "AdminTeamsFunction29A5AE33": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "7729a63b0a7661343a187c225e0ae09c2ea5723f5756e6eff1f7327e7605bdda.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "EVENTS_TABLE": {
+       "Ref": "EventsTableD24865E5"
+      },
+      "TEAMS_TABLE": {
+       "Ref": "TeamsTableE80F987E"
+      },
+      "TREASURES_TABLE": {
+       "Ref": "TreasuresTable66FF7A68"
+      },
+      "ADMIN_PASSWORD": "cfm123"
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunctionServiceRole87634445",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "AdminTeamsFunctionServiceRoleDefaultPolicy0C510FD0",
+    "AdminTeamsFunctionServiceRole87634445"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/AdminTeamsFunction/Resource",
+    "aws:asset:path": "asset.7729a63b0a7661343a187c225e0ae09c2ea5723f5756e6eff1f7327e7605bdda",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TreasureHuntApi08B4765F": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Name": "CFM Treasure Hunt API"
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Resource"
+   }
+  },
+  "TreasureHuntApiCloudWatchRoleC728B187": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/CloudWatchRole/Resource"
+   }
+  },
+  "TreasureHuntApiAccount72296766": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "TreasureHuntApiCloudWatchRoleC728B187",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "TreasureHuntApi08B4765F"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Account"
+   }
+  },
+  "TreasureHuntApiDeployment02451555ebbba76297826fb3bc4d0a04e1c0261c": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Automatically created by the RestApi construct",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "DependsOn": [
+    "TreasureHuntApiadminOPTIONS8ED6C70E",
+    "TreasureHuntApiadmin38D6A676",
+    "TreasureHuntApiadminteamsteamIdDELETE905EFD8B",
+    "TreasureHuntApiadminteamsteamIdGETA96E22A4",
+    "TreasureHuntApiadminteamsteamIdOPTIONS1236695B",
+    "TreasureHuntApiadminteamsteamIdPUTDA9AF763",
+    "TreasureHuntApiadminteamsteamId8354C314",
+    "TreasureHuntApiadminteamsGETB8091ACA",
+    "TreasureHuntApiadminteamsOPTIONS47D53A5A",
+    "TreasureHuntApiadminteams9521229F",
+    "TreasureHuntApieventseventIdDELETE007E1809",
+    "TreasureHuntApieventseventIdGET5BF72699",
+    "TreasureHuntApieventseventIdOPTIONSE33B0ECE",
+    "TreasureHuntApieventseventIdPUTAD90F18A",
+    "TreasureHuntApieventseventId589BC129",
+    "TreasureHuntApieventsGET7F44172A",
+    "TreasureHuntApieventsOPTIONS6FBC3209",
+    "TreasureHuntApieventsPOSTB6B1B10B",
+    "TreasureHuntApievents895AE86B",
+    "TreasureHuntApileaderboardeventIdGET1715D670",
+    "TreasureHuntApileaderboardeventIdOPTIONSA555A89C",
+    "TreasureHuntApileaderboardeventId34078E14",
+    "TreasureHuntApileaderboardOPTIONS27AD5C1D",
+    "TreasureHuntApileaderboard6E55AE27",
+    "TreasureHuntApiOPTIONS7286BCF4",
+    "TreasureHuntApiteamsadminloginOPTIONSE8B9673F",
+    "TreasureHuntApiteamsadminloginPOST80655B2B",
+    "TreasureHuntApiteamsadminloginDAEEFA5A",
+    "TreasureHuntApiteamsjoineventOPTIONS503E98B2",
+    "TreasureHuntApiteamsjoineventPOST8A7C12B0",
+    "TreasureHuntApiteamsjoineventA1061FCE",
+    "TreasureHuntApiteamsloginOPTIONS4F7F30E4",
+    "TreasureHuntApiteamsloginPOSTF9E2BC2A",
+    "TreasureHuntApiteamslogin8D56C074",
+    "TreasureHuntApiteamsmeGET4D815A35",
+    "TreasureHuntApiteamsmeOPTIONS2AAFFB56",
+    "TreasureHuntApiteamsmePUT197E90B6",
+    "TreasureHuntApiteamsme7367F5C1",
+    "TreasureHuntApiteamsOPTIONS3D48B529",
+    "TreasureHuntApiteamsregisterOPTIONS540975BD",
+    "TreasureHuntApiteamsregisterPOSTF5E5C28C",
+    "TreasureHuntApiteamsregister8ED2AF21",
+    "TreasureHuntApiteams71D4C641",
+    "TreasureHuntApitreasurestreasureIdDELETE14BA040A",
+    "TreasureHuntApitreasurestreasureIdGETFAE9373F",
+    "TreasureHuntApitreasurestreasureIdOPTIONSE7B8AAFC",
+    "TreasureHuntApitreasurestreasureIdPUT2F57FD1B",
+    "TreasureHuntApitreasurestreasureId5FC46643",
+    "TreasureHuntApitreasuresGET2A802D2A",
+    "TreasureHuntApitreasuresOPTIONS21D174B6",
+    "TreasureHuntApitreasuresPOST572FCAFF",
+    "TreasureHuntApitreasures0CB0CF9E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "TreasureHuntApiDeploymentStageprod6C5B8FC2": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "TreasureHuntApiDeployment02451555ebbba76297826fb3bc4d0a04e1c0261c"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    },
+    "StageName": "prod"
+   },
+   "DependsOn": [
+    "TreasureHuntApiAccount72296766"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "TreasureHuntApiOPTIONS7286BCF4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApievents895AE86B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "events",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/Resource"
+   }
+  },
+  "TreasureHuntApieventsOPTIONS6FBC3209": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApievents895AE86B"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApieventsGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETevents8BEF7D92": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/events"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events"
+   }
+  },
+  "TreasureHuntApieventsGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETevents5C7DB7AC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/events"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events"
+   }
+  },
+  "TreasureHuntApieventsGET7F44172A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EventsFunctionDE45FBEF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApievents895AE86B"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/GET/Resource"
+   }
+  },
+  "TreasureHuntApieventsPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTevents8C90F6E3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/events"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..events"
+   }
+  },
+  "TreasureHuntApieventsPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTevents5356B13C": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/events"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..events"
+   }
+  },
+  "TreasureHuntApieventsPOSTB6B1B10B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EventsFunctionDE45FBEF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApievents895AE86B"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/POST/Resource"
+   }
+  },
+  "TreasureHuntApieventseventId589BC129": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApievents895AE86B"
+    },
+    "PathPart": "{eventId}",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/Resource"
+   }
+  },
+  "TreasureHuntApieventseventIdOPTIONSE33B0ECE": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApieventseventId589BC129"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApieventseventIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETeventseventId7D30095C": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETeventseventId9943F299": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdGET5BF72699": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EventsFunctionDE45FBEF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApieventseventId589BC129"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/GET/Resource"
+   }
+  },
+  "TreasureHuntApieventseventIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTeventseventId8079233A": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/PUT/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTeventseventIdEE0D6D4C": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/PUT/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdPUTAD90F18A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EventsFunctionDE45FBEF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApieventseventId589BC129"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/PUT/Resource"
+   }
+  },
+  "TreasureHuntApieventseventIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEeventseventId141DF0D0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/DELETE/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEeventseventId76E44D74": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "EventsFunctionDE45FBEF",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/DELETE/events/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..events.{eventId}"
+   }
+  },
+  "TreasureHuntApieventseventIdDELETE007E1809": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "EventsFunctionDE45FBEF",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApieventseventId589BC129"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/events/{eventId}/DELETE/Resource"
+   }
+  },
+  "TreasureHuntApiteams71D4C641": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "teams",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/Resource"
+   }
+  },
+  "TreasureHuntApiteamsOPTIONS3D48B529": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsregister8ED2AF21": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "PathPart": "register",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/Resource"
+   }
+  },
+  "TreasureHuntApiteamsregisterOPTIONS540975BD": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsregister8ED2AF21"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsregisterPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsregister168BD650": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/teams/register"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.register"
+   }
+  },
+  "TreasureHuntApiteamsregisterPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsregisterD952C23B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/teams/register"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.register"
+   }
+  },
+  "TreasureHuntApiteamsregisterPOSTF5E5C28C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsregister8ED2AF21"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/register/POST/Resource"
+   }
+  },
+  "TreasureHuntApiteamslogin8D56C074": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "PathPart": "login",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/Resource"
+   }
+  },
+  "TreasureHuntApiteamsloginOPTIONS4F7F30E4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamslogin8D56C074"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsloginPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamslogin928126C5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/teams/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.login"
+   }
+  },
+  "TreasureHuntApiteamsloginPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamslogin23D05C47": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/teams/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.login"
+   }
+  },
+  "TreasureHuntApiteamsloginPOSTF9E2BC2A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamslogin8D56C074"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/login/POST/Resource"
+   }
+  },
+  "TreasureHuntApiteamsadminloginDAEEFA5A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "PathPart": "admin-login",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/Resource"
+   }
+  },
+  "TreasureHuntApiteamsadminloginOPTIONSE8B9673F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsadminloginDAEEFA5A"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsadminloginPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsadminlogin47E33BF6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/teams/admin-login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.admin-login"
+   }
+  },
+  "TreasureHuntApiteamsadminloginPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsadminloginBDEE4100": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/teams/admin-login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.admin-login"
+   }
+  },
+  "TreasureHuntApiteamsadminloginPOST80655B2B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsadminloginDAEEFA5A"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/admin-login/POST/Resource"
+   }
+  },
+  "TreasureHuntApiteamsjoineventA1061FCE": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "PathPart": "join-event",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/Resource"
+   }
+  },
+  "TreasureHuntApiteamsjoineventOPTIONS503E98B2": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsjoineventA1061FCE"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsjoineventPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsjoineventD98CBB09": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/teams/join-event"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.join-event"
+   }
+  },
+  "TreasureHuntApiteamsjoineventPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTteamsjoineventC73B7E2E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/teams/join-event"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..teams.join-event"
+   }
+  },
+  "TreasureHuntApiteamsjoineventPOST8A7C12B0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsjoineventA1061FCE"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/join-event/POST/Resource"
+   }
+  },
+  "TreasureHuntApiteamsme7367F5C1": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiteams71D4C641"
+    },
+    "PathPart": "me",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/Resource"
+   }
+  },
+  "TreasureHuntApiteamsmeOPTIONS2AAFFB56": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsme7367F5C1"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiteamsmeGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETteamsme26BDE48D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/teams/me"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..teams.me"
+   }
+  },
+  "TreasureHuntApiteamsmeGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETteamsmeA2BEEA4A": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/teams/me"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..teams.me"
+   }
+  },
+  "TreasureHuntApiteamsmeGET4D815A35": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsme7367F5C1"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/GET/Resource"
+   }
+  },
+  "TreasureHuntApiteamsmePUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTteamsmeD9788685": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/PUT/teams/me"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..teams.me"
+   }
+  },
+  "TreasureHuntApiteamsmePUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTteamsmeE4A31971": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TeamsFunction544E29C3",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/PUT/teams/me"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..teams.me"
+   }
+  },
+  "TreasureHuntApiteamsmePUT197E90B6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TeamsFunction544E29C3",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiteamsme7367F5C1"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/teams/me/PUT/Resource"
+   }
+  },
+  "TreasureHuntApitreasures0CB0CF9E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "treasures",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/Resource"
+   }
+  },
+  "TreasureHuntApitreasuresOPTIONS21D174B6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasures0CB0CF9E"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApitreasuresGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasuresB8B20BF8": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/treasures"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures"
+   }
+  },
+  "TreasureHuntApitreasuresGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasures9CB2B2BD": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/treasures"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures"
+   }
+  },
+  "TreasureHuntApitreasuresGET2A802D2A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TreasuresFunctionD77AD155",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasures0CB0CF9E"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/GET/Resource"
+   }
+  },
+  "TreasureHuntApitreasuresPOSTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84POSTtreasures59B19CE0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/POST/treasures"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..treasures"
+   }
+  },
+  "TreasureHuntApitreasuresPOSTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84POSTtreasures98D7855E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/POST/treasures"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.POST..treasures"
+   }
+  },
+  "TreasureHuntApitreasuresPOST572FCAFF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TreasuresFunctionD77AD155",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasures0CB0CF9E"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/POST/Resource"
+   }
+  },
+  "TreasureHuntApitreasurestreasureId5FC46643": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApitreasures0CB0CF9E"
+    },
+    "PathPart": "{treasureId}",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/Resource"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdOPTIONSE7B8AAFC": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasurestreasureId5FC46643"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasurestreasureId04F8C409": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETtreasurestreasureIdB468D363": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdGETFAE9373F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TreasuresFunctionD77AD155",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasurestreasureId5FC46643"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/GET/Resource"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTtreasurestreasureIdB97BA458": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/PUT/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTtreasurestreasureId9F6287AF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/PUT/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdPUT2F57FD1B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TreasuresFunctionD77AD155",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasurestreasureId5FC46643"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/PUT/Resource"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEtreasurestreasureId7915BEF5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/DELETE/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEtreasurestreasureId2753CB42": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TreasuresFunctionD77AD155",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/DELETE/treasures/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..treasures.{treasureId}"
+   }
+  },
+  "TreasureHuntApitreasurestreasureIdDELETE14BA040A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TreasuresFunctionD77AD155",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApitreasurestreasureId5FC46643"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/treasures/{treasureId}/DELETE/Resource"
+   }
+  },
+  "TreasureHuntApileaderboard6E55AE27": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "leaderboard",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/Resource"
+   }
+  },
+  "TreasureHuntApileaderboardOPTIONS27AD5C1D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApileaderboard6E55AE27"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApileaderboardeventId34078E14": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApileaderboard6E55AE27"
+    },
+    "PathPart": "{eventId}",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/Resource"
+   }
+  },
+  "TreasureHuntApileaderboardeventIdOPTIONSA555A89C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApileaderboardeventId34078E14"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApileaderboardeventIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETleaderboardeventIdB20AE0E4": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LeaderboardFunctionBB24928E",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/leaderboard/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..leaderboard.{eventId}"
+   }
+  },
+  "TreasureHuntApileaderboardeventIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETleaderboardeventId384706B4": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LeaderboardFunctionBB24928E",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/leaderboard/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..leaderboard.{eventId}"
+   }
+  },
+  "TreasureHuntApileaderboardeventIdGET1715D670": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "LeaderboardFunctionBB24928E",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApileaderboardeventId34078E14"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/leaderboard/{eventId}/GET/Resource"
+   }
+  },
+  "TreasureHuntApiadmin38D6A676": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TreasureHuntApi08B4765F",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "admin",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/Resource"
+   }
+  },
+  "TreasureHuntApiadminOPTIONS8ED6C70E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadmin38D6A676"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiadminteams9521229F": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiadmin38D6A676"
+    },
+    "PathPart": "teams",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsOPTIONS47D53A5A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteams9521229F"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteams2AA86067": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/admin/teams"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams"
+   }
+  },
+  "TreasureHuntApiadminteamsGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteams67971DFE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/admin/teams"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams"
+   }
+  },
+  "TreasureHuntApiadminteamsGETB8091ACA": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "AdminTeamsFunction29A5AE33",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteams9521229F"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/GET/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsteamId8354C314": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TreasureHuntApiadminteams9521229F"
+    },
+    "PathPart": "{teamId}",
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdOPTIONS1236695B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteamsteamId8354C314"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/OPTIONS/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdGETApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteamsteamIdD34C425D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/GET/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdGETApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84GETadminteamsteamId2029AF7A": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/GET/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.GET..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdGETA96E22A4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "AdminTeamsFunction29A5AE33",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteamsteamId8354C314"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/GET/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdPUTApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84PUTadminteamsteamId9D4F935D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/PUT/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdPUTApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84PUTadminteamsteamIdDF3BAFE3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/PUT/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.PUT..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdPUTDA9AF763": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "PUT",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "AdminTeamsFunction29A5AE33",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteamsteamId8354C314"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/PUT/Resource"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdDELETEApiPermissionCfmTreasureHuntStackTreasureHuntApi84260D84DELETEadminteamsteamId61976F9B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/",
+       {
+        "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+       },
+       "/DELETE/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/ApiPermission.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdDELETEApiPermissionTestCfmTreasureHuntStackTreasureHuntApi84260D84DELETEadminteamsteamId7FBCA362": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "AdminTeamsFunction29A5AE33",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-north-1:649088000912:",
+       {
+        "Ref": "TreasureHuntApi08B4765F"
+       },
+       "/test-invoke-stage/DELETE/admin/teams/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/ApiPermission.Test.CfmTreasureHuntStackTreasureHuntApi84260D84.DELETE..admin.teams.{teamId}"
+   }
+  },
+  "TreasureHuntApiadminteamsteamIdDELETE905EFD8B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "DELETE",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:eu-north-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "AdminTeamsFunction29A5AE33",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TreasureHuntApiadminteamsteamId8354C314"
+    },
+    "RestApiId": {
+     "Ref": "TreasureHuntApi08B4765F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/TreasureHuntApi/Default/admin/teams/{teamId}/DELETE/Resource"
+   }
+  },
+  "WebsiteBucket75C24D94": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "aws-cdk:cr-owned:45d15a7c",
+      "Value": "true"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/WebsiteBucket/Resource"
+   }
+  },
+  "WebsiteBucketPolicyE10E3262": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "WebsiteBucket75C24D94"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:PutBucketPolicy",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:DeleteObject*"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "WebsiteBucket75C24D94",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "WebsiteBucket75C24D94",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetObject",
+       "Condition": {
+        "StringEquals": {
+         "AWS:SourceArn": {
+          "Fn::Join": [
+           "",
+           [
+            "arn:",
+            {
+             "Ref": "AWS::Partition"
+            },
+            ":cloudfront::",
+            {
+             "Ref": "AWS::AccountId"
+            },
+            ":distribution/",
+            {
+             "Ref": "Distribution830FAC52"
+            }
+           ]
+          ]
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "cloudfront.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "WebsiteBucket75C24D94",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/WebsiteBucket/Policy/Resource"
+   }
+  },
+  "WebsiteBucketAutoDeleteObjectsCustomResource8750E461": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "WebsiteBucket75C24D94"
+    }
+   },
+   "DependsOn": [
+    "WebsiteBucketPolicyE10E3262"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/WebsiteBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "WebsiteBucket75C24D94"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "DistributionOrigin1S3OriginAccessControlEB606076": {
+   "Type": "AWS::CloudFront::OriginAccessControl",
+   "Properties": {
+    "OriginAccessControlConfig": {
+     "Name": "CfmTreasureHuntStackDistribuOrigin1S3OriginAccessControl70BE9E0B",
+     "OriginAccessControlOriginType": "s3",
+     "SigningBehavior": "always",
+     "SigningProtocol": "sigv4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Distribution/Origin1/S3OriginAccessControl/Resource"
+   }
+  },
+  "Distribution830FAC52": {
+   "Type": "AWS::CloudFront::Distribution",
+   "Properties": {
+    "DistributionConfig": {
+     "CustomErrorResponses": [
+      {
+       "ErrorCode": 404,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      },
+      {
+       "ErrorCode": 403,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      }
+     ],
+     "DefaultCacheBehavior": {
+      "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+      "Compress": true,
+      "TargetOriginId": "CfmTreasureHuntStackDistributionOrigin12DEF3844",
+      "ViewerProtocolPolicy": "redirect-to-https"
+     },
+     "DefaultRootObject": "index.html",
+     "Enabled": true,
+     "HttpVersion": "http2",
+     "IPV6Enabled": true,
+     "Origins": [
+      {
+       "DomainName": {
+        "Fn::GetAtt": [
+         "WebsiteBucket75C24D94",
+         "RegionalDomainName"
+        ]
+       },
+       "Id": "CfmTreasureHuntStackDistributionOrigin12DEF3844",
+       "OriginAccessControlId": {
+        "Fn::GetAtt": [
+         "DistributionOrigin1S3OriginAccessControlEB606076",
+         "Id"
+        ]
+       },
+       "S3OriginConfig": {
+        "OriginAccessIdentity": ""
+       }
+      }
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Distribution/Resource"
+   }
+  },
+  "DeployWebsiteAwsCliLayer17DBC421": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "e2659170a0721541efa761a8d5d04d5e36cbbf691c4b15a9053002b7c825055d.zip"
+    },
+    "Description": "/opt/awscli/aws"
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/DeployWebsite/AwsCliLayer/Resource",
+    "aws:asset:path": "asset.e2659170a0721541efa761a8d5d04d5e36cbbf691c4b15a9053002b7c825055d.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "DeployWebsiteCustomResourceD116527B": {
+   "Type": "Custom::CDKBucketDeployment",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536",
+      "Arn"
+     ]
+    },
+    "SourceBucketNames": [
+     "cdk-hnb659fds-assets-649088000912-eu-north-1"
+    ],
+    "SourceObjectKeys": [
+     "4863feaf31e18ba1b58a704a9a9bb91f9abbfd3d3bd6f2ac1a546bab028618f7.zip"
+    ],
+    "DestinationBucketName": {
+     "Ref": "WebsiteBucket75C24D94"
+    },
+    "WaitForDistributionInvalidation": true,
+    "Prune": true,
+    "DistributionId": {
+     "Ref": "Distribution830FAC52"
+    },
+    "DistributionPaths": [
+     "/*"
+    ],
+    "OutputObjectKeys": true
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/DeployWebsite/CustomResource/Default"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::Join": [
+          "",
+          [
+           "arn:",
+           {
+            "Ref": "AWS::Partition"
+           },
+           ":s3:::cdk-hnb659fds-assets-649088000912-eu-north-1"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           "arn:",
+           {
+            "Ref": "AWS::Partition"
+           },
+           ":s3:::cdk-hnb659fds-assets-649088000912-eu-north-1/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:DeleteObject*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging",
+        "s3:Abort*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "WebsiteBucket75C24D94",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "WebsiteBucket75C24D94",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "cloudfront:GetInvalidation",
+        "cloudfront:CreateInvalidation"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "Roles": [
+     {
+      "Ref": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-649088000912-eu-north-1",
+     "S3Key": "3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AWS_CA_BUNDLE": "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+     }
+    },
+    "Handler": "index.handler",
+    "Layers": [
+     {
+      "Ref": "DeployWebsiteAwsCliLayer17DBC421"
+     }
+    ],
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.13",
+    "Timeout": 900
+   },
+   "DependsOn": [
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource",
+    "aws:asset:path": "asset.3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VTwW7bMAz9luasaEW6XnZzE/S0rUEy7DIUgSyxKRNZCkSpmWH430vJTh0M22EnPpLi8+OTvJCL+8/y9kadaa7NcW6xlt02Kn0UXNp1pnWq8YaLP1RtQSxfXAG9sKqpjdo5b+BA8nsJj8npiN4JVI3sNn4YKHHtLeo2pwPqBd3tOkUEkWSVgzBwsr5twEX5kPQR4uqjkE/Lbqg+KAIxwEw3oF/drMHf6GZfZter5B14srRoZK1S9CuwEOGpPoCONOufR75J5HX+H9zDAPsXIcvO1BenZMe0HwZlHyA0SDRmX1UL4SeEkm/R7Vmgn85fQC/UCfdMf1YtOwwUqxMWkydYae2Ti2KyL1evMta3LzczAB71KWgoxn6D+OpNbo7o0h0/UnAvtPXJvATPd9WtkGLAOhWh27ungHvMIoBoyQeCt3n2H+Xr4b6fvlaeRNbHVpTxFE+JF0kUffM3TX+01sG/oYFQlhrfqs0e7/jetEVZnWlpsdjei/yK5YE+vS3u5YJ/hwMhzgObiA3IzRDfAfAJWjgrAwAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "CfmTreasureHuntStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "TreasureHuntApiEndpoint0DC33CF4": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TreasureHuntApi08B4765F"
+      },
+      ".execute-api.eu-north-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TreasureHuntApi08B4765F"
+      },
+      ".execute-api.eu-north-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TreasureHuntApiDeploymentStageprod6C5B8FC2"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "DistributionUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Fn::GetAtt": [
+        "Distribution830FAC52",
+        "DomainName"
+       ]
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
