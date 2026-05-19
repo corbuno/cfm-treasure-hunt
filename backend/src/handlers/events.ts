@@ -28,9 +28,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
 
     // Admin-only operations
     if (!isAdmin(event)) {
-      const headers = event.headers || {};
-      const authHeader = headers['Authorization'] || headers['authorization'] || '';
-      console.log('AUTH FAILED - authHeader:', authHeader, '- expected token: admin:' + process.env.ADMIN_PASSWORD);
+      console.log('AUTH FAILED - unauthorized admin access attempt');
       return response.unauthorized('Admin access required');
     }
 

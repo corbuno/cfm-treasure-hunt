@@ -55,7 +55,7 @@ export class CfmTreasureHuntStack extends cdk.Stack {
       EVENTS_TABLE: eventsTable.tableName,
       TEAMS_TABLE: teamsTable.tableName,
       TREASURES_TABLE: treasuresTable.tableName,
-      ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'cfm123',
+      ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || '',
     };
 
     const nodeJsFunctionProps = {

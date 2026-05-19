@@ -69,7 +69,7 @@ After deployment, CDK outputs the API URL and CloudFront distribution URL.
 
 ### Environment Variables
 
-Set `ADMIN_PASSWORD` environment variable before deploying to configure the admin password (defaults to `admin123`).
+Set `ADMIN_PASSWORD` environment variable before deploying to configure the admin password (required, no default).
 
 ## Usage
 

@@ -16,9 +16,9 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
     // POST /teams/admin-login
     if (method === 'POST' && path.includes('/admin-login')) {
       const body = JSON.parse(event.body || '{}');
-      const adminPassword = process.env.ADMIN_PASSWORD || 'cfm123';
-      console.log('ADMIN LOGIN ATTEMPT - received password:', JSON.stringify(body.password), '- expected:', adminPassword, '- match:', body.password === adminPassword);
-      if (!body.password || body.password !== adminPassword) {
+      const adminPassword = process.env.ADMIN_PASSWORD || '';
+      console.log('ADMIN LOGIN ATTEMPT');
+      if (!body.password || !adminPassword || body.password !== adminPassword) {
         return response.unauthorized('Invalid admin password');
       }
       return response.success({ token: `admin:${adminPassword}`, role: 'admin' });

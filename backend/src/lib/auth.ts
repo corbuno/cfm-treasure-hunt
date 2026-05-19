@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 import { APIGatewayProxyEvent } from 'aws-lambda';
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'cfm123';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 
 export function hashPassword(password: string): string {
   return createHash('sha256').update(password).digest('hex');
