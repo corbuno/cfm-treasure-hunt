@@ -2,6 +2,7 @@ import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import * as db from '../lib/dynamo';
 import * as response from '../lib/response';
 import { LeaderboardEntry } from '../lib/types';
+import { isAdmin } from '../lib/auth';
 
 export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> {
   try {
@@ -17,6 +18,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
     // GET /leaderboard/:eventId
     if (method === 'GET') {
       const treasures = await db.listTreasuresByEvent(eventId);
+      const includeTreasures = event.queryStringParameters?.treasures === 'true' && isAdmin(event);
 
       // Group treasures by team
       const teamScores: Record<string, { totalPoints: number; treasureCount: number; teamId: string; savingsPercentages: number[] }> = {};
@@ -33,6 +35,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
 
       // Fetch team details and build leaderboard
       const leaderboard: LeaderboardEntry[] = [];
+      const teamNames: Record<string, string> = {};
       let totalEstimatedSavings = 0;
 
       for (const [teamId, scores] of Object.entries(teamScores)) {
@@ -46,6 +49,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
               else if (pct >= 1) totalEstimatedSavings += monthlySpendings * 0.01;
             }
           }
+          teamNames[teamId] = team.name as string;
           leaderboard.push({
             teamId,
             teamName: team.name as string,
@@ -59,10 +63,20 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
       // Sort by points descending
       leaderboard.sort((a, b) => b.totalPoints - a.totalPoints);
 
-      return response.success({
+      const result: Record<string, unknown> = {
         entries: leaderboard,
         totalEstimatedSavings: totalEstimatedSavings > 0 ? totalEstimatedSavings : undefined,
-      });
+      };
+
+      // Include full treasure list for admin
+      if (includeTreasures) {
+        result.treasures = treasures.map(t => ({
+          ...t,
+          teamName: teamNames[t.teamId as string] || 'Unknown',
+        }));
+      }
+
+      return response.success(result);
     }
 
     return response.badRequest('Invalid request');

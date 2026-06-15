@@ -96,10 +96,12 @@ export const treasures = {
 export interface LeaderboardResponse {
   entries: LeaderboardEntry[];
   totalEstimatedSavings?: number;
+  treasures?: (Treasure & { teamName: string })[];
 }
 
 export const leaderboard = {
   get: (eventId: string) => request<LeaderboardResponse>(`/leaderboard/${eventId}`),
+  getWithTreasures: (eventId: string) => request<LeaderboardResponse>(`/leaderboard/${eventId}?treasures=true`),
 };
 
 // Admin Teams
