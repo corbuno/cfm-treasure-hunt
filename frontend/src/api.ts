@@ -96,7 +96,7 @@ export const treasures = {
 export interface LeaderboardResponse {
   entries: LeaderboardEntry[];
   totalEstimatedSavings?: number;
-  treasures?: (Treasure & { teamName: string })[];
+  treasures?: (Treasure & { teamName: string; estimatedSavings?: number })[];
 }
 
 export const leaderboard = {

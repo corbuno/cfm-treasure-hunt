@@ -635,7 +635,7 @@ h2 {
 .leaderboard-header,
 .leaderboard-row {
   display: grid;
-  grid-template-columns: 60px 2fr 1.5fr 1fr 1fr;
+  grid-template-columns: 60px 2fr 1fr 1fr;
   padding: 1rem 1.5rem;
   align-items: center;
 }
@@ -849,10 +849,6 @@ h2 {
     font-weight: 600;
     font-size: 1rem;
     flex: 1;
-  }
-
-  .leaderboard-row .company {
-    display: none;
   }
 
   .leaderboard-row .treasures,

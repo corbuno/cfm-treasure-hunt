@@ -131,14 +131,14 @@ export function TreasuresPage() {
   const exportCsv = () => {
     const headers = ['Name', 'Description', 'Category', 'Savings % of Spendings', 'Immediate Implementation', 'Ongoing Governance', 'Console Link', 'CFM TIPs Link', 'Points', 'Created At'];
     const rows = treasuresList.map(t => [
-      `"${t.name.replace(/"/g, '""')}"`,
-      `"${t.description.replace(/"/g, '""')}"`,
+      `"${t.name.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"`,
+      `"${t.description.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"`,
       t.metal,
       t.savingsPercentage > 10 ? '>10%' : t.savingsPercentage >= 5 ? '5-10%' : t.savingsPercentage >= 1 ? '1-5%' : 'N/A',
       t.immediateImplementation ? 'Yes' : 'No',
       t.ongoingGovernance ? 'Yes' : 'No',
-      t.consoleLink || '',
-      t.cfmTipsLink || '',
+      t.consoleLink ? `"${t.consoleLink}"` : '',
+      t.cfmTipsLink ? `"${t.cfmTipsLink}"` : '',
       t.points,
       t.createdAt,
     ]);

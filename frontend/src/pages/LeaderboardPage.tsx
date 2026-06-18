@@ -7,7 +7,7 @@ export function LeaderboardPage() {
   const { eventId } = useParams<{ eventId: string }>();
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [totalEstimatedSavings, setTotalEstimatedSavings] = useState<number | undefined>();
-  const [allTreasures, setAllTreasures] = useState<(Treasure & { teamName: string })[]>([]);
+  const [allTreasures, setAllTreasures] = useState<(Treasure & { teamName: string; estimatedSavings?: number })[]>([]);
   const [showTreasures, setShowTreasures] = useState(false);
   const [event, setEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,17 +37,18 @@ export function LeaderboardPage() {
   };
 
   const exportCsv = () => {
-    const headers = ['Team', 'Name', 'Description', 'Category', 'Savings %', 'Immediate Implementation', 'Ongoing Governance', 'Console Link', 'CFM TIPs Link', 'Points', 'Created At'];
+    const headers = ['Team', 'Name', 'Description', 'Category', 'Savings %', 'Estimated Savings ($/mo)', 'Immediate Implementation', 'Ongoing Governance', 'Console Link', 'CFM TIPs Link', 'Points', 'Created At'];
     const rows = allTreasures.map(t => [
       `"${t.teamName.replace(/"/g, '""')}"`,
-      `"${t.name.replace(/"/g, '""')}"`,
-      `"${t.description.replace(/"/g, '""')}"`,
+      `"${t.name.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"`,
+      `"${t.description.replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"`,
       t.metal,
       t.savingsPercentage > 10 ? '>10%' : t.savingsPercentage >= 5 ? '5-10%' : t.savingsPercentage >= 1 ? '1-5%' : 'N/A',
+      t.estimatedSavings ? `$${t.estimatedSavings}` : '',
       t.immediateImplementation ? 'Yes' : 'No',
       t.ongoingGovernance ? 'Yes' : 'No',
-      t.consoleLink || '',
-      t.cfmTipsLink || '',
+      t.consoleLink ? `"${t.consoleLink}"` : '',
+      t.cfmTipsLink ? `"${t.cfmTipsLink}"` : '',
       t.points,
       t.createdAt,
     ]);
@@ -98,7 +99,6 @@ export function LeaderboardPage() {
           <div className="leaderboard-header">
             <span className="rank">Rank</span>
             <span className="team-name">Team</span>
-            <span className="company">Company</span>
             <span className="treasures">Treasures</span>
             <span className="points">Points</span>
           </div>
@@ -106,7 +106,6 @@ export function LeaderboardPage() {
             <div key={entry.teamId} className={`leaderboard-row ${index < 3 ? 'top-three' : ''}`}>
               <span className="rank">{getRankEmoji(index)}</span>
               <span className="team-name">{entry.teamName}</span>
-              <span className="company">{entry.company}</span>
               <span className="treasures">{entry.treasureCount}</span>
               <span className="points">{entry.totalPoints}</span>
             </div>
@@ -144,6 +143,7 @@ export function LeaderboardPage() {
                   {treasure.description && <p className="treasure-description">{treasure.description}</p>}
                   <div className="treasure-details">
                     <span>📊 {treasure.savingsPercentage > 10 ? '>10%' : treasure.savingsPercentage >= 5 ? '5-10%' : treasure.savingsPercentage >= 1 ? '1-5%' : 'N/A'} of spendings</span>
+                    {treasure.estimatedSavings && <span>💰 ~${treasure.estimatedSavings.toLocaleString()}/mo</span>}
                     {treasure.immediateImplementation && <span>⚡ Quick win</span>}
                     {treasure.ongoingGovernance && <span>🛡️ Governance</span>}
                   </div>
